@@ -11,14 +11,14 @@ public class AMain extends Agent {
 
     @Override
     public void setup() {
-        System.out.println("Привет! агент " + getAID().getName() + " готов.");
+        System.out.println("Agent " + getAID().getName() + " is ready");
 
         addBehaviour(new CyclicBehaviour(this) {
             @Override
             public void action() {
                 ACLMessage msg = receive();
                 if (msg != null) {
-                    System.out.println(" – " + myAgent.getLocalName()
+                    System.out.println(myAgent.getLocalName()
                             + " received: " + msg.getContent()
                             + " (от " + msg.getSender().getLocalName() + ")");
                 }
@@ -28,6 +28,7 @@ public class AMain extends Agent {
             }
         });
 
+        // получаем всех остальных агентов через белые страницы
         AMSAgentDescription[] agents;
         try {
             SearchConstraints c = new SearchConstraints();
@@ -40,8 +41,10 @@ public class AMain extends Agent {
             return;
         }
 
+        // ждем остальных агентов
         try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
 
+        // отправляем каждому агенту Ping
         for (AMSAgentDescription desc : agents) {
             AID agentID = desc.getName();
             String name = agentID.getLocalName();
@@ -51,17 +54,17 @@ public class AMain extends Agent {
             msg.setLanguage("English");
             msg.setContent("Ping");
             send(msg);
-            System.out.println(" – " + getLocalName() + " -> Ping to " + name);
+            System.out.println(getLocalName() + " -> Ping to " + name);
 
             if (name.equals("B") || name.equals("C")) {
                 ACLMessage pong = blockingReceive();
                 if (pong != null) {
-                    System.out.println(" – " + getLocalName() + " received: "
+                    System.out.println(getLocalName() + " received: "
                             + pong.getContent()
-                            + " (от " + pong.getSender().getLocalName() + ")");
+                            + " (from " + pong.getSender().getLocalName() + ")");
                 }
             }
         }
-        System.out.println("[" + getLocalName() + "] рассылка завершена.");
+        System.out.println("[" + getLocalName() + "] mailing is complete");
     }
 }

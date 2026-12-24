@@ -8,7 +8,7 @@ public class CClass extends Agent {
 
     @Override
     protected void setup() {
-        System.out.println("Привет! агент " + getAID().getName() + " готов.");
+        System.out.println("Agent " + getAID().getName() + " is ready");
 
         addBehaviour(new CyclicBehaviour(this) {
             @Override
@@ -20,7 +20,7 @@ public class CClass extends Agent {
                 }
 
                 String content = msg.getContent();
-                System.out.println(" – " + myAgent.getLocalName()
+                System.out.println(myAgent.getLocalName()
                         + " received: " + content
                         + " (от " + msg.getSender().getLocalName() + ")");
 
